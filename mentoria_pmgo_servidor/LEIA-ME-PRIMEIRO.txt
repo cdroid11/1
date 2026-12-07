@@ -1,0 +1,33 @@
+MENTORIA PMGO — PROJETO COM LOGIN E SERVIDOR NETLIFY
+
+ESTRUTURA
+- index.html: sua plataforma com a tela de login.
+- netlify/server/index.mjs: API de login, sessão, usuários e sincronização.
+- netlify/database/migrations/0001_pmgo_auth_and_data.sql: tabelas do banco.
+- package.json: dependências do servidor e banco.
+- netlify.toml: configuração de publicação.
+
+IMPORTANTE
+Este pacote é o projeto-fonte para conectar ao GitHub e publicar no Netlify. Ele ainda NÃO está implantado e não cria o banco sozinho até ser conectado/deployado conforme as instruções atuais do Netlify.
+
+REQUISITOS
+- Node.js 24 ou superior.
+- Netlify CLI 27.17.0 ou superior para desenvolvimento local de Netlify Server.
+- Netlify Server está em Early Access.
+- Netlify Database exige plano baseado em créditos; confira os custos/limites no painel antes de ativar.
+
+PUBLICAÇÃO
+1. Crie um repositório privado no GitHub.
+2. Extraia o ZIP e envie TODOS os arquivos e pastas para a raiz do repositório (não envie o ZIP como um único arquivo).
+3. No Netlify, conecte o site existente ao repositório GitHub.
+4. Em Data & Storage > Database, crie/ative o banco, se a instalação automática não o provisionar.
+5. Configure PMGO_SETUP_SECRET nas variáveis de ambiente do site. O valor é um segredo escolhido por você; não é o texto PMGO_SETUP_SECRET.
+6. Faça um novo deploy pelo painel Deploys > Trigger deploy > Deploy site (ou envie um commit novo ao GitHub).
+7. Aguarde o deploy terminar. Abra o endereço público do site.
+8. Na primeira configuração, preencha a chave inicial com o VALOR que você guardou em PMGO_SETUP_SECRET, escolha um usuário administrador e uma senha com pelo menos 12 caracteres.
+
+ATENÇÃO AOS DADOS
+- O sistema sincroniza o objeto principal de dados da plataforma por usuário.
+- Fotos/arquivos locais (por exemplo, imagens de redações) podem não ser sincronizados pelo JSON atual. Não presuma que anexos locais vão para a nuvem.
+- Faça backup dos dados existentes antes de trocar o site ou testar a sincronização.
+- A primeira conta administradora só pode ser criada uma vez; proteja o segredo e a senha.

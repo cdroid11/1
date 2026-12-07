@@ -1,0 +1,11 @@
+{
+  "name": "mentoria-pmgo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "dependencies": {
+    "@netlify/database": "latest",
+    "@netlify/server": "latest"
+  }
+}
